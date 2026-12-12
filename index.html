@@ -2059,6 +2059,21 @@
       return clean.slice(0, 2).toUpperCase();
     }
 
+    function getSortTier(item) {
+      const audit = SOCIAL_AUDITS[item.name];
+      const verdict = (audit && audit.verdict) ? audit.verdict : '';
+      if (item.status === 'shutdown' || verdict.startsWith('已下架') || verdict.startsWith('已关停') || verdict.startsWith('已转型')) return 4;
+      if (verdict.startsWith('慎入')) return 3;
+      if (verdict.startsWith('区域受限')) return 2;
+      if (verdict.startsWith('推荐') || verdict.startsWith('口碑较稳') || verdict.startsWith('可做')) return 0;
+      return 1;
+    }
+
+    function getAuditScore(item) {
+      const audit = SOCIAL_AUDITS[item.name];
+      return audit && typeof audit.avg_credibility === 'number' ? audit.avg_credibility : -1;
+    }
+
     function render() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const th = document.getElementById('thresholdFilter').value;
@@ -2076,6 +2091,10 @@
           if (!hay.includes(q)) return false;
         }
         return true;
+      }).sort((a, b) => {
+        const tierDiff = getSortTier(a) - getSortTier(b);
+        if (tierDiff !== 0) return tierDiff;
+        return getAuditScore(b) - getAuditScore(a);
       });
 
       document.getElementById('resultCount').textContent = filtered.length;
@@ -2099,6 +2118,8 @@
               <span class="card-kicker">${shortDim}</span>
               <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
                 ${item.status === 'shutdown' ? '<span class="region-badge shutdown">已下架</span>' : ''}
+                ${item.status !== 'shutdown' && audit && audit.verdict.startsWith('慎入') ? '<span class="region-badge shutdown">慎入</span>' : ''}
+                ${item.status !== 'shutdown' && audit && audit.verdict.startsWith('区域受限') ? '<span class="region-badge shutdown">区域受限</span>' : ''}
                 ${audit ? `<span class="region-badge audited">✓ 实测 ${Number(audit.avg_credibility).toFixed(2)}</span>` : ''}
                 <span class="region-badge ${item.region === '国际' ? 'intl' : ''}">${item.region === '国际' ? '海外' : '国内'}</span>
               </div>
