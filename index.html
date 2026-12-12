@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>真账本 · 赚零花钱的真实测评与避坑榜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #064E3B;
+      --emerald-rich: #0B3B24;
+      --emerald-dark: #072A19;
+      --parchment: #FAF8F5;
+      --parchment-warm: #F3EFE8;
+      --card-bg: #FFFFFF;
+      --border-fine: #E5E0D8;
+      --border-strong: #D2C9BA;
+      --gold: #D4AF37;
+      --gold-soft: #E8CF78;
+      --gold-bg: rgba(212, 175, 55, 0.12);
+      --text-main: #18221D;
+      --text-muted: #5C6861;
+      --text-light: #8A948E;
+      --danger: #9B2C2C;
+      --danger-bg: #FDF2F2;
+      --shadow-sm: 0 1px 2px rgba(6, 78, 59, 0.05);
+      --shadow-md: 0 8px 24px rgba(6, 78, 59, 0.08);
+      --shadow-lg: 0 18px 42px rgba(7, 42, 25, 0.16);
+      --radius-card: 12px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--parchment);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+    }
+
+    /* Hero & Top Nav (Old Money Emerald) */
+    .hero-wrapper {
+      background: linear-gradient(165deg, var(--emerald-rich) 0%, var(--emerald-deep) 60%, var(--emerald-dark) 100%);
+      color: #FFFFFF;
+      position: relative;
+      padding-bottom: 58px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .top-nav {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--gold);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold);
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--emerald-dark);
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 44px auto 14px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title .gold-line {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-title .white-line {
+      color: #FFFFFF;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Floating Pill Search Bar (straddling hero & parchment) */
+    .search-anchor {
+      max-width: 640px;
+      margin: -27px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .search-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-fine);
+      border-radius: var(--radius-pill);
+      height: 54px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px 0 24px;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 10px 30px rgba(6, 78, 59, 0.14);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: var(--text-main);
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-light);
+    }
+
+    .kbd-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--parchment);
+      border: 1px solid var(--border-fine);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
+      font-weight: 500;
+    }
+
+    .search-icon {
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobbin-style Sticky Filter Bar */
+    .filter-section {
+      max-width: 1320px;
+      margin: 26px auto 0;
+      padding: 0 28px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-fine);
+    }
+
+    .region-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-fine);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--emerald-deep);
+      color: var(--emerald-deep);
+    }
+
+    .chip-btn.active {
+      background: var(--emerald-rich);
+      border-color: var(--emerald-rich);
+      color: #FFFFFF;
+    }
+
+    .chip-btn.gold-featured.active {
+      background: var(--emerald-rich);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .chip-count {
+      font-size: 11px;
+      opacity: 0.78;
+      font-weight: 500;
+    }
+
+    .secondary-filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-pill {
+      appearance: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border-fine);
+      color: var(--text-main);
+      padding: 7px 28px 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235C6861' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    .select-pill:focus {
+      outline: none;
+      border-color: var(--emerald-deep);
+    }
+
+    .dimension-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 0 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .dimension-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dim-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border-fine);
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .dim-pill:hover {
+      background: var(--parchment-warm);
+      color: var(--text-main);
+    }
+
+    .dim-pill.active {
+      background: var(--emerald-deep);
+      border-color: var(--emerald-deep);
+      color: #FFFFFF;
+    }
+
+    /* Results Meta Bar */
+    .results-bar {
+      max-width: 1320px;
+      margin: 10px auto 18px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .results-bar strong {
+      color: var(--emerald-deep);
+      font-weight: 600;
+    }
+
+    .reset-link {
+      color: var(--emerald-deep);
+      background: none;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      display: none;
+    }
+
+    .reset-link.visible {
+      display: inline;
+    }
+
+    /* Mobbin-style Directory Grid */
+    .grid-container {
+      max-width: 1320px;
+      margin: 0 auto 72px;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .platform-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-fine);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .platform-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-header {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .region-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-fine);
+      background: var(--parchment);
+      color: var(--text-main);
+    }
+
+    .region-badge.intl {
+      border-color: rgba(6, 78, 59, 0.25);
+      color: var(--emerald-deep);
+      background: rgba(6, 78, 59, 0.06);
+    }
+
+    .region-badge.featured-star {
+      border-color: rgba(212, 175, 55, 0.55);
+      background: var(--gold-bg);
+      color: #8E6E10;
+    }
+
+    .region-badge.audited {
+      border-color: var(--emerald-deep);
+      background: var(--emerald-rich);
+      color: var(--gold);
+    }
+
+    .region-badge.shutdown {
+      border-color: rgba(155, 44, 44, 0.35);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .audit-section {
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .audit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .audit-verdict {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-rich);
+      color: var(--gold);
+    }
+
+    .audit-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .audit-stat-box {
+      background: var(--parchment);
+      border: 1px solid var(--border-fine);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .audit-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .audit-stat-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .audit-quote {
+      background: var(--parchment);
+      border-left: 3px solid var(--emerald-deep);
+      padding: 9px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .audit-quote.pitfall {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+    }
+
+    .audit-quote-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .audit-quote-meta a {
+      color: var(--emerald-deep);
+      text-decoration: underline;
+    }
+
+    /* Inner Mini-Dashboard Preview (Inspired by LEDGER Mockup + Mobbin Screen Card) */
+    .card-preview {
+      margin: 0 14px 14px;
+      padding: 14px;
+      background: var(--parchment);
+      border: 1px solid var(--border-fine);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--emerald-rich);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .preview-domain {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-metric {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald-deep);
+      background: #FFFFFF;
+      border: 1px solid var(--border-fine);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .preview-desc {
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .micro-tag {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-fine);
+      color: var(--text-muted);
+    }
+
+    .micro-tag.ai {
+      color: var(--emerald-deep);
+      border-color: rgba(6, 78, 59, 0.22);
+    }
+
+    .micro-tag.risk {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-color: rgba(155, 44, 44, 0.18);
+    }
+
+    /* Signature Deep Emerald Card Footer (matching reference mockup) */
+    .card-footer {
+      background: var(--emerald-rich);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-wrap {
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-subtitle {
+      font-size: 11px;
+      color: var(--gold-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-arrow {
+      color: var(--gold);
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .platform-card:hover .card-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Detail Modal (Mobbin Pattern) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 42, 25, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-fine);
+      border-radius: 16px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-hero {
+      background: linear-gradient(135deg, var(--emerald-rich), var(--emerald-deep));
+      color: #FFFFFF;
+      padding: 24px 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 6px;
+    }
+
+    .modal-kicker {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-block {
+      background: var(--parchment);
+      border: 1px solid var(--border-fine);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-deep);
+      margin-bottom: 6px;
+    }
+
+    .detail-block.risk-block {
+      background: var(--danger-bg);
+      border-color: rgba(155, 44, 44, 0.22);
+    }
+
+    .detail-block.risk-block .detail-label {
+      color: var(--danger);
+    }
+
+    .detail-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .modal-footer {
+      padding: 16px 26px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-fine);
+      gap: 12px;
+    }
+
+    .url-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .visit-btn {
+      background: var(--emerald-rich);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .visit-btn:hover {
+      background: var(--gold);
+      color: var(--emerald-dark);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--card-bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .top-nav, .filter-section, .results-bar, .grid-container { padding-left: 16px; padding-right: 16px; }
+      .hero-content { margin-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero-wrapper">
+    <nav class="top-nav">
+      <a href="#" class="brand" onclick="resetAll(); return false;">
+        <div class="brand-mark serif">真</div>
+        <span class="brand-name serif" style="letter-spacing: 0.1em;">真账本</span>
+      </a>
+      <div class="nav-links">
+        <button class="active" data-quick="all" onclick="quickMode('all', this)">全部测评 <span id="navTotalCount">(64)</span></button>
+        <button data-quick="intl" onclick="quickMode('intl', this)">海外零花钱</button>
+        <button data-quick="cn" onclick="quickMode('cn', this)">国内零花钱</button>
+      </div>
+      <button class="nav-cta" onclick="focusSearch()">
+        <span>⌘K 搜平台</span>
+      </button>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">REAL POCKET-MONEY REVIEWS · 拒绝画饼 · 实测排雷</div>
+      <h1 class="hero-title serif">
+        <span class="gold-line">赚零花钱，先看测评。</span>
+        <span class="white-line">实测排雷，只留真能提现的。</span>
+      </h1>
+      <p class="hero-sub">
+        不吹月入过万，只算真实时薪与提现门槛。覆盖国内外 64 个零花钱渠道，结合社交平台去噪评论，帮你提前避开没单、封号与收费坑。
+      </p>
+    </div>
+  </header>
+
+  <!-- Floating Search Bar -->
+  <div class="search-anchor">
+    <div class="search-box">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="搜平台名、提现方式、真实时薪或避坑关键词（如“百度众测”“已下架”）…"
+        oninput="render()"
+      />
+      <span class="kbd-hint">⌘K</span>
+      <span class="search-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <!-- Mobbin-Style Multi-Dimension Filter Bar -->
+  <section class="filter-section">
+    <div class="filter-top-row">
+      <div class="region-tabs" id="regionTabs">
+        <button class="chip-btn active" data-region="all" onclick="setRegion('all')">
+          全部平台 <span class="chip-count" id="allCount">(64)</span>
+        </button>
+        <button class="chip-btn" data-region="audited" onclick="setRegion('audited')">
+          ✓ 已深度测评 <span class="chip-count" id="auditedCount">(0)</span>
+        </button>
+        <button class="chip-btn" data-region="国际" onclick="setRegion('国际')">
+          海外 · 美元/欧元 <span class="chip-count" id="intlCount">(32)</span>
+        </button>
+        <button class="chip-btn" data-region="中国" onclick="setRegion('中国')">
+          国内 · 人民币 <span class="chip-count" id="cnCount">(32)</span>
+        </button>
+      </div>
+
+      <div class="secondary-filters">
+        <select id="thresholdFilter" class="select-pill" onchange="render()">
+          <option value="all">上手难度：全部</option>
+          <option value="零门槛">零基础可做</option>
+          <option value="英语">需基础英语</option>
+          <option value="专业">需专业技能</option>
+          <option value="流量">需粉丝流量</option>
+        </select>
+
+        <select id="modelFilter" class="select-pill" onchange="render()">
+          <option value="all">怎么赚到钱：全部</option>
+          <option value="时间换钱">按件 / 按时计酬</option>
+          <option value="竞赛博弈">比稿中标</option>
+          <option value="长尾复利">长期分成 / 订阅</option>
+          <option value="被动收益">挂机被动收益</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="dimension-chips" id="dimensionChips">
+      <button class="dim-pill active" data-dim="all" onclick="setDim('all')">全部 6 大维度</button>
+      <button class="dim-pill" data-dim="微任务与反馈测试类" onclick="setDim('微任务与反馈测试类')">1. 微任务与反馈测试</button>
+      <button class="dim-pill" data-dim="创意众包与比稿类" onclick="setDim('创意众包与比稿类')">2. 创意众包与比稿</button>
+      <button class="dim-pill" data-dim="技能外包与自由职业类" onclick="setDim('技能外包与自由职业类')">3. 技能外包与自由职业</button>
+      <button class="dim-pill" data-dim="联盟营销与推广分佣类" onclick="setDim('联盟营销与推广分佣类')">4. 联盟营销与推广分佣</button>
+      <button class="dim-pill" data-dim="内容创作与版权资产类" onclick="setDim('内容创作与版权资产类')">5. 内容创作与版权资产</button>
+      <button class="dim-pill" data-dim="资源闲置与轻工具类" onclick="setDim('资源闲置与轻工具类')">6. 资源闲置与轻工具</button>
+    </div>
+  </section>
+
+  <!-- Results Summary -->
+  <div class="results-bar">
+    <div>共收录 <strong id="resultCount">64</strong> 个零花钱测评样本 · 点击任意卡片查看真实收益、上手门槛与避坑实录</div>
+    <button id="resetBtn" class="reset-link" onclick="resetAll()">清除筛选条件</button>
+  </div>
+
+  <!-- Cards Grid -->
+  <main class="grid-container" id="cardsGrid"></main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-hero">
+        <div>
+          <div class="modal-kicker" id="mKicker"></div>
+          <h2 class="modal-title serif" id="mTitle"></h2>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-block">
+          <div class="detail-label">具体怎么赚（任务类型）</div>
+          <div class="detail-text" id="mTask"></div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">能赚多少 & 上手难度</div>
+          <div class="detail-text" id="mIncome"></div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">省力工具 / AI 提效建议</div>
+          <div class="detail-text" id="mAi"></div>
+        </div>
+        <div class="detail-block risk-block">
+          <div class="detail-label">实测避坑与防骗提醒</div>
+          <div class="detail-text" id="mRisk"></div>
+        </div>
+        <div id="mAuditContainer"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="url-code" id="mUrlText"></span>
+        <a class="visit-btn" id="mVisitBtn" href="#" target="_blank" rel="noopener noreferrer">去官网看看 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./social_audits.js"></script>
+  <script>
+    const SOCIAL_AUDITS = window.SOCIAL_AUDITS || {};
+    const PLATFORMS = [
+      // 1. 微任务与反馈测试类 - 中国 (5)
+      {
+        name: "百度众测 / 百度数据众包",
+        dim: "微任务与反馈测试类",
+        region: "中国",
+        url: "https://test.baidu.com",
+        domain: "test.baidu.com",
+        metric: "15–40元/h",
+        task: "产品测试提 Bug、图片/语音/文本 AI 数据标注、有偿问卷与快速判断。",
+        income: "按件/按时计费，新手约 15–20 元/小时，熟练 30–40 元/小时；零门槛。",
+        ai: "语音转写/文本初筛辅助",
+        risk: "认准官方入口，切勿相信任何收费“培训代考”或收费拉群公会；散户任务量受考核与外包分发影响。",
+        threshold: "零门槛",
+        model: "时间换钱",
+        featured: true
+      },
+      {
+        name: "阿里众包",
+        dim: "微任务与反馈测试类",
+        region: "中国",
+        url: "https://www.alipay.com",
+        domain: "支付宝小程序",
+        metric: "按件微收益",
+        task: "图片识别、文字录入、商品属性对比、部分调研问卷。",
+        income: "按件计费，单价偏低但任务稳定；零门槛。",
+        ai: "OCR 识别辅助校对",
+        risk: "入口直接在支付宝内，无需下载第三方未知 App。",
+        threshold: "零门槛",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "京东微工 / 京东众智",
+        dim: "微任务与反馈测试类",
+        region: "中国",
+        url: "https://www.jd.com",
+        domain: "已下架 · 原京东众包",
+        metric: "已下架",
+        status: "shutdown",
+        task: "原电商场景商品图片分类、属性核对与文本校验任务（2026 年实测确认 APP、官网与小程序入口均已下架/打不开）。",
+        income: "已停止运营，仅作历史排雷记录。",
+        ai: "—",
+        risk: "高风控提示：2026-10 小红书实测确认京东微工 APP 及小程序已下架；凡是当前仍打着“京东微工”旗号拉人交费或提供第三方下载包的均为仿冒骗局。",
+        threshold: "零门槛",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "TalentsAI",
+        dim: "微任务与反馈测试类",
+        region: "中国",
+        url: "https://www.baidu.com/s?wd=TalentsAI",
+        domain: "专家 AI 出题评估",
+        metric: "200–600元/h",
+        task: "面向高阶专业人士的 AI 大模型专家出题、高质量推理评估与专业领域判断。",
+        income: "公开时薪 200–600 元/小时、每周结算（2026-12 公开口径）；需硬核专业背景。",
+        ai: "辅助资料核验（核心依赖人类专家判断，严禁纯 AI 代写）",
+        risk: "项目制收入存在波动，需通过专业资质审核；凡提前收费或卖内推名额的一律为骗局。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "腾讯智囊团 (ExpertHub)",
+        dim: "微任务与反馈测试类",
+        region: "中国",
+        url: "https://www.baidu.com/s?wd=腾讯智囊团+ExpertHub",
+        domain: "腾讯专家评估平台",
+        metric: "150–2100元/题",
+        task: "腾讯旗下高阶专家 AI 评测与行业出题任务（区别于低价通用标注）。",
+        income: "按题计酬约 150–2100 元/题（2026-11 实测口径）；需硕士及以上学历或专业领域资质。",
+        ai: "辅助查证专业文献与代码验证",
+        risk: "在招任务清单需登录官网核实，早期签约奖/首单奖活动已过期，切勿轻信二手过时宣传。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "Testin 云测（云众包）",
+        dim: "微任务与反馈测试类",
+        region: "中国",
+        url: "https://www.testin.cn",
+        domain: "testin.cn",
+        metric: "按Bug结算",
+        task: "企业级 App、Web、小程序功能测试、兼容性测试与 Bug 探索。",
+        income: "按有效 Bug/测试任务结算；需基础软件测试能力。",
+        ai: "AI 辅助编写测试用例与复现步骤",
+        risk: "专业测试众包，注意按要求提交规范的 Bug 复现录屏/日志。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "集思吧 (IdeaClub)",
+        dim: "微任务与反馈测试类",
+        region: "中国",
+        url: "https://www.baidu.com/s?wd=集思吧",
+        domain: "商业调研社区",
+        metric: "几元–十余元/份",
+        task: "参与企业商业消费习惯问卷调查，积累金币兑换现金或充值卡。",
+        income: "按份计费，几元至十余元不等；零门槛。",
+        ai: "—",
+        risk: "注意查看最低提现/兑换门槛及问卷前置甄别规则。",
+        threshold: "零门槛",
+        model: "时间换钱",
+        featured: false
+      },
+
+      // 1. 微任务与反馈测试类 - 国际 (5)
+      {
+        name: "Prolific",
+        dim: "微任务与反馈测试类",
+        region: "国际",
+        url: "https://www.prolific.com",
+        domain: "prolific.com",
+        metric: "$8–$15+/hr",
+        task: "学术研究与行为心理学实验问卷。",
+        income: "强制最低时薪标准，按件美元/英镑结算；需基础英语读写。",
+        ai: "翻译插件辅助读题（作答需真实）",
+        risk: "口碑极佳，极少中途淘汰；但对地区/IP 与实名验证严格。",
+        threshold: "英语",
+        model: "时间换钱",
+        featured: true
+      },
+      {
+        name: "UserTesting",
+        dim: "微任务与反馈测试类",
+        region: "国际",
+        url: "https://www.usertesting.com",
+        domain: "usertesting.com",
+        metric: "$10–$60+/次",
+        task: "UX 可用性测试：录屏并大声说出使用网站/App 的体验反馈。",
+        income: "约 $10/20 分钟，深度访谈 $60+；需流畅英语口语。",
+        ai: "实时翻译辅助理解任务说明、口语提纲",
+        risk: "需先通过录音试测；注意安静环境与清晰麦克风。",
+        threshold: "英语",
+        model: "时间换钱",
+        featured: true
+      },
+      {
+        name: "Applause / uTest",
+        dim: "微任务与反馈测试类",
+        region: "国际",
+        url: "https://www.utest.com",
+        domain: "utest.com",
+        metric: "按Bug/周期",
+        task: "全球真机软件众包测试：寻找功能 Bug、本地化与支付流程测试。",
+        income: "按有效 Bug 严重程度或测试周期结算；需一定 QA 测试思维。",
+        ai: "AI 辅助整理英文 Bug 报告",
+        risk: "多设备（iOS/Android/PC）及特定地区支付环境更易接单。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "Outlier.ai (Scale AI)",
+        dim: "微任务与反馈测试类",
+        region: "国际",
+        url: "https://outlier.ai",
+        domain: "outlier.ai",
+        metric: "$15–$40+/hr",
+        task: "AI 大模型训练与 RLHF 评估：编写 Prompt、评测/改写编程与数学回答。",
+        income: "时薪制（依地区与学科差异，$15–$40+/小时不等）；需专业/语言能力。",
+        ai: "辅助核对逻辑与代码规范（严禁直接复制粘贴 AI 答案）",
+        risk: "极度依赖测评通过率，注意遵守平台禁止作弊与多账号红线。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: true
+      },
+      {
+        name: "Respondent.io",
+        dim: "微任务与反馈测试类",
+        region: "国际",
+        url: "https://www.respondent.io",
+        domain: "respondent.io",
+        metric: "$50–$250/hr",
+        task: "高客单价 B2B 专业人士、开发者及特定消费者 1 对 1 深度访谈。",
+        income: "$50–$250+/小时；需真实行业背景（如 LinkedIn 验证）与英语沟通。",
+        ai: "访谈前快速梳理行业术语",
+        risk: "抽成约 5%，需匹配特定职业/消费画像，通过率低于普通问卷。",
+        threshold: "英语",
+        model: "时间换钱",
+        featured: true
+      },
+      {
+        name: "CrowdGen (原 Appen)",
+        dim: "微任务与反馈测试类",
+        region: "国际",
+        url: "https://crowdgen.com",
+        domain: "crowdgen.com",
+        metric: "$10–$20/hr",
+        task: "老牌海外 AI 数据标注、搜索相关性评估与多语言训练微任务平台（原 Appen Connect 已更名并入）。",
+        income: "按国家与语言定价（高收入区评估 $10–$15/h，结构化 AI/语言 $15–$20/h，按件单价偏低）；月结次月 14 号前后，支持 PayPal / Payoneer。",
+        ai: "翻译插件辅助理解英文标注规范",
+        risk: "认准官方新入口 CrowdGen；官方绝不收费，凡要求垫资/刷单返利的均为冒名骗局。",
+        threshold: "英语",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "Testbirds",
+        dim: "微任务与反馈测试类",
+        region: "国际",
+        url: "https://www.testbirds.com",
+        domain: "testbirds.com",
+        metric: "15–25€/单",
+        task: "德国老牌众测平台：试用企业新网站或 App、录屏反馈体验并提交 Bug 报告。",
+        income: "底薪约 15–25 欧元/单，发现有效 Bug 额外加提成；需基础电脑/手机操作与认真撰写反馈。",
+        ai: "辅助梳理清晰的英文/中文测试步骤与复现描述",
+        risk: "派单量受设备型号、地区画像与前期试测评分影响，需先通过入门测试。",
+        threshold: "英语",
+        model: "时间换钱",
+        featured: false
+      },
+
+      // 2. 创意众包与比稿类 - 中国 (5)
+      {
+        name: "猪八戒网",
+        dim: "创意众包与比稿类",
+        region: "中国",
+        url: "https://www.zbj.com",
+        domain: "zbj.com",
+        metric: "竞赛/项目制",
+        task: "企业起名、Logo 设计、文案、开发等综合悬赏比稿与招标。",
+        income: "竞赛中标或项目制；零门槛至专业级。",
+        ai: "AI 命名器 + AI 绘图出初稿",
+        risk: "低价内卷严重，优先参与“赏金已托管/保证选标”的任务。",
+        threshold: "零门槛",
+        model: "竞赛博弈",
+        featured: false
+      },
+      {
+        name: "一品威客网",
+        dim: "创意众包与比稿类",
+        region: "中国",
+        url: "https://www.epwk.com",
+        domain: "epwk.com",
+        metric: "悬赏中标制",
+        task: "品牌起名、商标设计、平面设计等短平快比稿悬赏。",
+        income: "竞赛中标制；基础创意/设计能力。",
+        ai: "LLM 批量生成品牌名与释义",
+        risk: "关注平台抽成比例与甲方弃标/退款规则。",
+        threshold: "零门槛",
+        model: "竞赛博弈",
+        featured: false
+      },
+      {
+        name: "特赞 (Tezign)",
+        dim: "创意众包与比稿类",
+        region: "中国",
+        url: "https://www.tezign.com",
+        domain: "tezign.com",
+        metric: "ToB 高客单",
+        task: "面向大企业的品牌视觉、营销创意、数字设计 ToB 灵活用工。",
+        income: "项目制高客单价；需成熟作品集通过平台审核。",
+        ai: "AI 辅助创意提案与视觉排版",
+        risk: "非传统低价威客，更适合专业设计师或创意工作室入驻。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "站酷 (ZCOOL)",
+        dim: "创意众包与比稿类",
+        region: "中国",
+        url: "https://www.zcool.com.cn",
+        domain: "zcool.com.cn",
+        metric: "约稿协商定价",
+        task: "通过发布高质量设计/插画/三维作品集吸引雇主“约稿”合作。",
+        income: "按单协商定价；需较强专业视觉作品集。",
+        ai: "AI 辅助灵感发散与前期草图",
+        risk: "避开无偿比稿，通过站酷工作台走正规签约与分阶段付款。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "米画师",
+        dim: "创意众包与比稿类",
+        region: "中国",
+        url: "https://www.mihuashi.com",
+        domain: "mihuashi.com",
+        metric: "橱窗明码标价",
+        task: "垂直美术、游戏立绘、二次元插画与角色设定约稿橱窗。",
+        income: "橱窗明码标价或企划约稿；需美术绘画能力。",
+        ai: "—（二次元商稿通常严禁纯 AI 绘图）",
+        risk: "平台提供云端稿件管理与资金托管，严禁接未声明用途的侵权单。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: true
+      },
+
+      // 2. 创意众包与比稿类 - 国际 (5)
+      {
+        name: "Atom (原 Squadhelp)",
+        dim: "创意众包与比稿类",
+        region: "国际",
+        url: "https://www.atom.com",
+        domain: "atom.com",
+        metric: "$100–$300+/次",
+        task: "全球企业/品牌起名、Slogan 征集与域名创意竞赛。",
+        income: "竞赛中标奖金（通常 $100–$300+）；需英语文化感。",
+        ai: "Namelix 等命名器 + 商标/域名可用性批量检索",
+        risk: "优先参加带有“Guaranteed（保证支付）”标签的竞赛。",
+        threshold: "英语",
+        model: "竞赛博弈",
+        featured: true
+      },
+      {
+        name: "99designs",
+        dim: "创意众包与比稿类",
+        region: "国际",
+        url: "https://99designs.com",
+        domain: "99designs.com",
+        metric: "$200–$1200+",
+        task: "Logo、品牌 VI、包装、网页与插画设计全球众包比稿及 1 对 1 雇佣。",
+        income: "竞赛奖金（数百至上千美元）；需专业平面/品牌设计能力。",
+        ai: "AI 辅助配色与概念草图",
+        risk: "需通过设计师等级审核，严禁使用侵权素材或纯 AI 套图。",
+        threshold: "专业",
+        model: "竞赛博弈",
+        featured: false
+      },
+      {
+        name: "DesignCrowd",
+        dim: "创意众包与比稿类",
+        region: "国际",
+        url: "https://www.designcrowd.com",
+        domain: "designcrowd.com",
+        metric: "竞赛中标制",
+        task: "全球 Logo、名片、海报、网页页面设计比稿与众包。",
+        income: "竞赛中标制；需平面设计基础。",
+        ai: "AI 生成参考灵感与 Mockup 样机展示",
+        risk: "竞争者较多，注意衡量单次比稿的时间沉没成本。",
+        threshold: "专业",
+        model: "竞赛博弈",
+        featured: false
+      },
+      {
+        name: "Crowdspring",
+        dim: "创意众包与比稿类",
+        region: "国际",
+        url: "https://www.crowdspring.com",
+        domain: "crowdspring.com",
+        metric: "竞赛 / 1对1",
+        task: "企业起名与视觉品牌设计（Logo、包装、网页）综合竞赛平台。",
+        income: "竞赛中标或 1 对 1 项目；需英语创意或设计能力。",
+        ai: "LLM 辅助英文命名释义与提案文案",
+        risk: "以买家保障和较规范的流程著称，留意版权转让条款。",
+        threshold: "英语",
+        model: "竞赛博弈",
+        featured: false
+      },
+      {
+        name: "Hatchwise",
+        dim: "创意众包与比稿类",
+        region: "国际",
+        url: "https://www.hatchwise.com",
+        domain: "hatchwise.com",
+        metric: "中小企比稿",
+        task: "偏中小初创企业的高性价比起名、标语与平面设计比稿。",
+        income: "竞赛奖金（略低于 99designs）；基础创意/设计能力。",
+        ai: "AI 头脑风暴快速产出备选方案",
+        risk: "适合新手练手积累海外创意竞赛经验，注意筛选保底赏金项目。",
+        threshold: "英语",
+        model: "竞赛博弈",
+        featured: false
+      },
+
+      // 3. 技能外包与自由职业类 - 中国 (5)
+      {
+        name: "程序员客栈",
+        dim: "技能外包与自由职业类",
+        region: "中国",
+        url: "https://www.proginn.com",
+        domain: "proginn.com",
+        metric: "项目/工时制",
+        task: "程序员、UI 设计师等互联网人才远程协作、整包与按需雇佣。",
+        income: "项目制/工时制；需一定开发或设计经验并通过审核。",
+        ai: "AI 编程助手（Copilot/Cursor）大幅提效",
+        risk: "平台有经纪人拆解与担保机制，坚持里程碑分阶段付款。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: true
+      },
+      {
+        name: "甜薪工场",
+        dim: "技能外包与自由职业类",
+        region: "中国",
+        url: "https://www.baidu.com/s?wd=甜薪工场",
+        domain: "灵活用工平台",
+        metric: "按月/工作量",
+        task: "开发、运营推广、UI 交互、平面设计、文案策划等长期远程兼职。",
+        income: "按月或按工作量结算；需对应岗位实操技能。",
+        ai: "AI 文案/运营分析/代码辅助",
+        risk: "适合寻找长期稳定兼职，签约前明确工作量与结算周期。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "电鸭社区",
+        dim: "技能外包与自由职业类",
+        region: "中国",
+        url: "https://eleduck.com",
+        domain: "eleduck.com",
+        metric: "远程全职/兼职",
+        task: "远程工作与数字游民社区 + 海内外远程全职/兼职招聘看板。",
+        income: "按岗位薪资或项目协商；需较强独立沟通与远程自驱力。",
+        ai: "按岗位匹配 AI 效率工具",
+        risk: "社区直连雇主模式，无平台中间资金托管，私下签约需签电子合同。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "自由职客",
+        dim: "技能外包与自由职业类",
+        region: "中国",
+        url: "https://www.baidu.com/s?wd=自由职客",
+        domain: "IT 灵活用工",
+        metric: "中高端按月",
+        task: "面向大中型企业的中高端 IT 技术专家、开发与架构师外包。",
+        income: "按月/项目里程碑高客单价；需 3–5 年以上技术经验。",
+        ai: "AI 辅助架构文档与代码审查",
+        risk: "面试与技术筛选较严，注意核对灵活用工个税代扣条款。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "猿急送",
+        dim: "技能外包与自由职业类",
+        region: "中国",
+        url: "https://www.yuanjisong.com",
+        domain: "yuanjisong.com",
+        metric: "工时/整包",
+        task: "中高端程序员、产品、UI 技术共享，支持兼职、远程与驻场。",
+        income: "按工时或整包计费；需互联网大厂/成熟项目经验。",
+        ai: "AI 编程加速开发与测试",
+        risk: "平台提供资金托管与版本演示规范；（注：同赛道原“码市”已关停）。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+
+      // 3. 技能外包与自由职业类 - 国际 (5)
+      {
+        name: "Upwork",
+        dim: "技能外包与自由职业类",
+        region: "国际",
+        url: "https://www.upwork.com",
+        domain: "upwork.com",
+        metric: "全球综合时薪",
+        task: "全球最大综合自由职业市场：开发、设计、写作、翻译、营销、VA。",
+        income: "小时制（带工时追踪）或固定里程碑；需专业技能与英文沟通。",
+        ai: "AI 辅助撰写高质量英文竞标信（Proposal）与交付",
+        risk: "需购买 Connects 投递竞标，服务费约 0%–15% 浮动；警惕绕开平台的诈骗客户。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: true
+      },
+      {
+        name: "Fiverr",
+        dim: "技能外包与自由职业类",
+        region: "国际",
+        url: "https://www.fiverr.com",
+        domain: "fiverr.com",
+        metric: "$5–$1000+/单",
+        task: "标准化“微外包（Gigs）”电商模式，按件明码标价出售技能服务。",
+        income: "按单计费（$5 至上千美元）；需把技能产品化的能力。",
+        ai: "AI 批量生成配音、剪辑、SEO 文章或自动化脚本交付",
+        risk: "平台抽成固定 20%，冷启动期需优化 Gig 关键词与评价。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: true
+      },
+      {
+        name: "Toptal",
+        dim: "技能外包与自由职业类",
+        region: "国际",
+        url: "https://www.toptal.com",
+        domain: "toptal.com",
+        metric: "Top 3% 高薪",
+        task: "严选全球前 3% 顶尖软件工程师、产品经理、设计师与金融专家。",
+        income: "高端时薪/月薪企业级远程合同；需极强英文与专业实力。",
+        ai: "AI 辅助工程研发提效",
+        risk: "面试与算法/项目筛选极严，但通过后客单价与稳定性极高。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "Contra",
+        dim: "技能外包与自由职业类",
+        region: "国际",
+        url: "https://contra.com",
+        domain: "contra.com",
+        metric: "0% 佣金",
+        task: "面向数字创意、开发与营销人员的零佣金独立作品集与接单平台。",
+        income: "自由定价，免费版 0% 佣金；需成熟个人作品集。",
+        ai: "AI 辅助快速搭建专业英文作品集页面",
+        risk: "平台自然流量低于 Upwork，更适合承接独立客户或社媒引流客户。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+      {
+        name: "Freelancer.com",
+        dim: "技能外包与自由职业类",
+        region: "国际",
+        url: "https://www.freelancer.com",
+        domain: "freelancer.com",
+        metric: "抽成10%/$5起",
+        task: "全球老牌综合竞标外包与设计竞赛平台。",
+        income: "固定项目/时薪/竞赛制，抽成 10% 或最低 $5；基础至专业级。",
+        ai: "AI 辅助快速出竞标方案与初稿",
+        risk: "低价竞标竞争激烈，务必使用 Milestone Escrow 里程碑托管收款。",
+        threshold: "专业",
+        model: "时间换钱",
+        featured: false
+      },
+
+      // 4. 联盟营销与推广分佣类 - 中国 (5)
+      {
+        name: "淘宝联盟（阿里妈妈）",
+        dim: "联盟营销与推广分佣类",
+        region: "中国",
+        url: "https://pub.alimama.com",
+        domain: "pub.alimama.com",
+        metric: "CPS 成交分佣",
+        task: "推广淘宝/天猫商品（PID、淘口令、API），按成交获取 CPS 佣金。",
+        income: "按成交额比例分佣；个人/企业均可注册。",
+        ai: "AI 批量生成选品文案与种草图文",
+        risk: "注意平台渠道违规扣分规则（如严禁劫持流量、违规诱导）。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "京东联盟（京粉）",
+        dim: "联盟营销与推广分佣类",
+        region: "中国",
+        url: "https://union.jd.com",
+        domain: "union.jd.com",
+        metric: "3C 高客单分佣",
+        task: "推广京东自营、3C 数码、家电等高客单价商品获取 CPS 分佣。",
+        income: "按成交比例分佣；适合社群、内容种草。",
+        ai: "AI 生成对比测评与优惠清单",
+        risk: "关注不同品类的佣金率差异及有效订单归因规则。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "多多进宝",
+        dim: "联盟营销与推广分佣类",
+        region: "中国",
+        url: "https://jinbao.pinduoduo.com",
+        domain: "jinbao.pinduoduo.com",
+        metric: "私域强转化",
+        task: "拼多多官方 CPS 平台，主打高性价比爆款与百亿补贴商品推广。",
+        income: "按成交分佣；推手注册门槛低。",
+        ai: "AI 辅助社群话术与爆款选品",
+        risk: "微信私域转化强，注意防范微信生态外链/刷屏封号风险。",
+        threshold: "零门槛",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "抖音精选联盟",
+        dim: "联盟营销与推广分佣类",
+        region: "中国",
+        url: "https://www.douyin.com",
+        domain: "抖音电商后台",
+        metric: "短视频/直播CPS",
+        task: "达人通过短视频挂车、直播带货推广抖店商品赚取佣金。",
+        income: "按成交 CPS 分佣；需一定粉丝或内容创作能力。",
+        ai: "AI 生成短视频带货脚本与数字人/混剪",
+        risk: "严格遵守平台广告法与违禁词规范，避免被判低质搬运。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "聚推客联盟",
+        dim: "联盟营销与推广分佣类",
+        region: "中国",
+        url: "https://www.jutuike.com",
+        domain: "jutuike.com",
+        metric: "聚合一键转链",
+        task: "聚合型 CPS 平台，整合电商及本地生活（美团、饿了么等）一键转链。",
+        income: "按成交 CPS 分佣；适合自建工具/小程序/社群。",
+        ai: "AI 辅助开发/运营返利机器人或小程序",
+        risk: "选择官方授权聚合服务商，核对结算周期与提现手续费。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+
+      // 4. 联盟营销与推广分佣类 - 国际 (5)
+      {
+        name: "PartnerStack",
+        dim: "联盟营销与推广分佣类",
+        region: "国际",
+        url: "https://partnerstack.com",
+        domain: "partnerstack.com",
+        metric: "20%–30% 月复利",
+        task: "专注 B2B SaaS 与软件工具的全球联盟网络。",
+        income: "支持高比例及按月持续订阅分成（Recurring）；需评测站/社媒渠道。",
+        ai: "AI 撰写英文 SaaS 评测、对比 SEO 文章",
+        risk: "审核时会看你的网站或社媒流量质量，切勿刷假流量。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: true
+      },
+      {
+        name: "Impact (impact.com)",
+        dim: "联盟营销与推广分佣类",
+        region: "国际",
+        url: "https://impact.com",
+        domain: "impact.com",
+        metric: "企业级 CPS/CPA",
+        task: "全球企业级合作伙伴与联盟营销平台（含 Semrush、Canva、Shopify 等）。",
+        income: "CPS / CPA；需内容站点、YouTube 或社媒影响力。",
+        ai: "AI 辅助内容矩阵与 SEO 选词",
+        risk: "跨设备追踪完善，需单独向各品牌方提交申请通过后方可推广。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "ShareASale",
+        dim: "联盟营销与推广分佣类",
+        region: "国际",
+        url: "https://www.shareasale.com",
+        domain: "shareasale.com",
+        metric: "CPS / CPL",
+        task: "隶属于 Awin 的老牌多品类中小商家与部分 SaaS 联盟网络。",
+        income: "CPS / CPL；适合垂直利基（Niche）博主。",
+        ai: "AI 生成利基领域长尾评测内容",
+        risk: "账号审核较严（通常需要已有独立英文网站或活跃社媒账号）。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "CJ Affiliate",
+        dim: "联盟营销与推广分佣类",
+        region: "国际",
+        url: "https://www.cj.com",
+        domain: "cj.com",
+        metric: "大牌零售 CPS",
+        task: "全球最大传统联盟网络之一，覆盖大型零售、金融与旅游品牌。",
+        income: "CPS / CPA；面向具备一定流量的内容站长与媒体。",
+        ai: "AI 辅助数据分析与高转化页面搭建",
+        risk: "部分大牌禁止品牌词竞价投放（SEM），推广前务必读清条款。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "ClickBank",
+        dim: "联盟营销与推广分佣类",
+        region: "国际",
+        url: "https://www.clickbank.com",
+        domain: "clickbank.com",
+        metric: "50%–75% 高佣",
+        task: "专注海外数字信息产品、在线课程与电子书的高佣金联盟。",
+        income: "高 CPS 分成（常达 50%–75%）；对新手准入门槛极低。",
+        ai: "AI 生成落地页文案、邮件营销序列",
+        risk: "需配合选品工具（如 cbengine）筛选高重力（Gravity）且低退款率产品。",
+        threshold: "英语",
+        model: "长尾复利",
+        featured: false
+      },
+
+      // 5. 内容创作与版权资产类 - 中国 (5)
+      {
+        name: "视觉中国 (VCG)",
+        dim: "内容创作与版权资产类",
+        region: "中国",
+        url: "https://www.vcg.com",
+        domain: "vcg.com",
+        metric: "RF 长期版税",
+        task: "签约供稿人上传高清摄影照片、插画、3D 与视频素材，获企业授权分成。",
+        income: "RF（免版税）长期下载分成；需通过供稿人作品审核。",
+        ai: "AI 辅助图片后期修图与自动打标签（Tags）",
+        risk: "严禁上传含未授权肖像权、物权或商标的素材，AI 生成图需看平台最新收录政策。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "站酷海洛",
+        dim: "内容创作与版权资产类",
+        region: "中国",
+        url: "https://www.hellorf.com",
+        domain: "hellorf.com",
+        metric: "下载版税分成",
+        task: "正版视觉内容授权平台（Shutterstock 中国区独家战略伙伴）。",
+        income: "下载分成；需摄影/插画/视频创作能力。",
+        ai: "AI 辅助批量撰写中英文素材关键词",
+        risk: "注意区分独家与非独家供稿的分成比例差异。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "千图网",
+        dim: "内容创作与版权资产类",
+        region: "中国",
+        url: "https://www.58pic.com",
+        domain: "58pic.com",
+        metric: "分成 / 买断",
+        task: "上传 PPT 模板、电商海报、矢量插画与视频模板供用户下载。",
+        income: "下载分成、稿酬买断或设计师激励计划；需平面/PPT 设计能力。",
+        ai: "AI 辅助生成设计元素与排版灵感",
+        risk: "谨防字体与第三方素材二次侵权，确保商用版权清晰。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "小红书（蒲公英/带货）",
+        dim: "内容创作与版权资产类",
+        region: "中国",
+        url: "https://www.xiaohongshu.com",
+        domain: "xiaohongshu.com",
+        metric: "商单 + 带货",
+        task: "图文/短视频种草内容，通过蒲公英品牌商单、买手带货与数字资料引流变现。",
+        income: "商单广告费 + 带货分佣 + 专栏/资料售卖；需内容运营能力。",
+        ai: "AI 生成爆款标题、笔记大纲与配图",
+        risk: "遵守社区规范，避免硬广导流私域导致限流或封号。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: true
+      },
+      {
+        name: "哔哩哔哩 (B 站)",
+        dim: "内容创作与版权资产类",
+        region: "中国",
+        url: "https://www.bilibili.com",
+        domain: "bilibili.com",
+        metric: "激励 + 花火商单",
+        task: "中长视频创作，通过创作激励计划、充电计划（赞助）及花火商单变现。",
+        income: "播放激励 + 粉丝赞助 + 商单；需视频剪辑与长期更新能力。",
+        ai: "AI 脚本、配音、字幕与封面制作",
+        risk: "原创度要求高，低质 AI 批量洗稿视频易被取消激励资格。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+
+      // 5. 内容创作与版权资产类 - 国际 (5)
+      {
+        name: "YouTube",
+        dim: "内容创作与版权资产类",
+        region: "国际",
+        url: "https://www.youtube.com",
+        domain: "youtube.com",
+        metric: "55% 广告分成",
+        task: "加入 YPP（YouTube 合作伙伴计划），靠长/短视频广告分成、会员与打赏变现。",
+        income: "广告收益 55% 分成给创作者；需达标订阅与观看时长门槛。",
+        ai: "全链路 AI 辅助：脚本、配音、剪辑、多语言配音",
+        risk: "欧美语区 RPM 高；必须遵守 YouTube 关于 AI 合成内容（Synthetic content）的披露要求。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: true
+      },
+      {
+        name: "Gumroad",
+        dim: "内容创作与版权资产类",
+        region: "国际",
+        url: "https://gumroad.com",
+        domain: "gumroad.com",
+        metric: "抽成约10%",
+        task: "极简全球数字产品商店：售卖电子书、Notion 模板、Prompt、源码与插件。",
+        income: "按成交抽成（约 10% + 手续费），自动代处理全球税费；低门槛。",
+        ai: "AI 辅助快速制作高质量数字模板与文档",
+        risk: "需自行通过社媒/SEO 引流冷启动，留意支持的收款地区与提现方式。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: true
+      },
+      {
+        name: "Lemon Squeezy",
+        dim: "内容创作与版权资产类",
+        region: "国际",
+        url: "https://www.lemonsqueezy.com",
+        domain: "lemonsqueezy.com",
+        metric: "MoR 全球收款",
+        task: "面向独立软件与数字资产的 MoR（Merchant of Record）全球收款平台。",
+        income: "按笔抽成并自动代缴全球 VAT/销售税；适合独立开发者与模板作者。",
+        ai: "AI 辅助快速开发待售数字工具与落地页",
+        risk: "已被 Stripe 收购，注意核实中国主体/个人收款（Payout）的合规支持情况。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "Patreon",
+        dim: "内容创作与版权资产类",
+        region: "国际",
+        url: "https://www.patreon.com",
+        domain: "patreon.com",
+        metric: "按月订阅MRR",
+        task: "面向播客主、画师、作家与视频创作者的粉丝按月订阅会员平台。",
+        income: "按月持续订阅收入（平台按档位抽成）；需忠实粉丝基础。",
+        ai: "AI 辅助制作会员专属衍生内容或整理播客文字稿",
+        risk: "需持续稳定产出订阅福利以防会员退订（Churn）。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "Shutterstock",
+        dim: "内容创作与版权资产类",
+        region: "国际",
+        url: "https://submit.shutterstock.com",
+        domain: "submit.shutterstock.com",
+        metric: "全球版权版税",
+        task: "全球图库、视频片段、矢量图与音频版权素材供稿平台。",
+        income: "企业商业下载版税分成（阶梯比例）；需视觉/音频素材制作能力。",
+        ai: "AI 辅助修图、超分及精准英文元数据（Keywords）生成",
+        risk: "严格禁止未经授权的 AI 生成图直接冒充实拍照片提交。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: false
+      },
+
+      // 6. 资源闲置与轻工具类 - 中国 (5)
+      {
+        name: "面包多",
+        dim: "资源闲置与轻工具类",
+        region: "中国",
+        url: "https://mianbaoduo.com",
+        domain: "mianbaoduo.com",
+        metric: "自动发卡密",
+        task: "国内版 Gumroad，售卖软件注册码、Chrome 插件、源码、电子书与资料包。",
+        income: "按成交抽成，支持微信/支付宝及 API 自动发卡密；需轻量数字产品。",
+        ai: "AI 辅助开发小工具/脚本或整理专业资料",
+        risk: "注意内容合规性审查，避免售卖涉灰产或侵权软件。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: true
+      },
+      {
+        name: "爱发电",
+        dim: "资源闲置与轻工具类",
+        region: "中国",
+        url: "https://afdian.com",
+        domain: "afdian.com",
+        metric: "按月赞助订阅",
+        task: "开源项目、独立游戏、播客与效率工具作者的粉丝赞助与会员订阅。",
+        income: "按月订阅赞助；适合持续迭代的开源或创意项目。",
+        ai: "AI 辅助开源文档维护与项目迭代",
+        risk: "需明确各赞助档位的权益交付，维护核心用户口碑。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "小报童",
+        dim: "资源闲置与轻工具类",
+        region: "中国",
+        url: "https://xiaobot.net",
+        domain: "xiaobot.net",
+        metric: "专栏 + 分销",
+        task: "基于微信生态的轻量化付费专栏、独立开发复盘与干货分发平台。",
+        income: "买断/订阅付费 + 自带分销返佣；需深度写作与干货输出能力。",
+        ai: "AI 辅助大纲梳理、长文润色与排版",
+        risk: "微信生态裂变性强，切忌售卖空洞焦虑文引发大量退款投诉。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "微信小程序（流量主/CPS）",
+        dim: "资源闲置与轻工具类",
+        region: "中国",
+        url: "https://mp.weixin.qq.com",
+        domain: "mp.weixin.qq.com",
+        metric: "广告 eCPM",
+        task: "开发轻量工具小程序（如头像制作、格式转换），靠 Banner/激励广告或 CPS 变现。",
+        income: "广告 eCPM 分成或 CPS 返佣；需基础前端/小程序开发能力。",
+        ai: "AI 辅助编程（Vibe Coding）快速上线 MVP 工具",
+        risk: "iOS 端对虚拟支付限制极严，需合理设计免费工具+激励广告模式。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: false
+      },
+      {
+        name: "网盘/本地生活 CPS 返现工具",
+        dim: "资源闲置与轻工具类",
+        region: "中国",
+        url: "https://www.jutuike.com",
+        domain: "聚合CPS接口",
+        metric: "转存/领券返佣",
+        task: "搭建查券返利、外卖红包、网盘资源转存等轻量工具获取推广返现。",
+        income: "按订单/转存拉新分佣；需基础工具搭建与引流能力。",
+        ai: "AI 辅助搭建落地页与自动化推送脚本",
+        risk: "严守平台推广规范，避免侵犯他人网盘版权资源。",
+        threshold: "流量",
+        model: "长尾复利",
+        featured: false
+      },
+
+      // 6. 资源闲置与轻工具类 - 国际 (5)
+      {
+        name: "EarnApp",
+        dim: "资源闲置与轻工具类",
+        region: "国际",
+        url: "https://earnapp.com",
+        domain: "earnapp.com",
+        metric: "$5–$30+/月",
+        task: "后台共享闲置家庭网络带宽，支持 PayPal 或礼品卡提现。",
+        income: "被动微收益（约数美元至数十美元/月，视地区 IP 与在线时长）；零门槛。",
+        ai: "—",
+        risk: "高风控提示：流量经由住宅 IP 路由，务必确认宽带协议允许且勿在公司/敏感网络运行。",
+        threshold: "零门槛",
+        model: "被动收益",
+        featured: false
+      },
+      {
+        name: "Honeygain",
+        dim: "资源闲置与轻工具类",
+        region: "国际",
+        url: "https://www.honeygain.com",
+        domain: "honeygain.com",
+        metric: "流量被动收益",
+        task: "桌面/移动端闲置带宽共享平台（同时提供 SDK 供开发者做混合变现）。",
+        income: "按流量/在线计费（PayPal/加密资产提现）；零门槛。",
+        ai: "—",
+        risk: "单设备达最低提现门槛较慢；注意住宅 IP 信用污染风险。",
+        threshold: "零门槛",
+        model: "被动收益",
+        featured: false
+      },
+      {
+        name: "PacketStream / PocketNode",
+        dim: "资源闲置与轻工具类",
+        region: "国际",
+        url: "https://packetstream.io",
+        domain: "packetstream.io",
+        metric: "节点 / 代理收益",
+        task: "P2P 带宽代理网络或 Web3 DePIN 节点共享收益（法币或稳定币结算）。",
+        income: "被动微收益；零门槛至轻量节点配置。",
+        ai: "—",
+        risk: "谨防非正规 Web3 节点软件的私钥/恶意权限风险，仅在隔离环境测试。",
+        threshold: "零门槛",
+        model: "被动收益",
+        featured: false
+      },
+      {
+        name: "Chrome Web Store + Stripe",
+        dim: "资源闲置与轻工具类",
+        region: "国际",
+        url: "https://chromewebstore.google.com",
+        domain: "chromewebstore.google.com",
+        metric: "$3–$10/月订阅",
+        task: "开发轻量浏览器扩展（Micro-SaaS），通过 Stripe 或 ExtensionPay 订阅收费。",
+        income: "月度订阅（MRR）或终身买断；需基础前端与扩展开发能力。",
+        ai: "AI 辅助编程（Plasmo/WXT 框架）快速开发插件",
+        risk: "严格遵守 Chrome 商店隐私与权限最小化政策，避免被下架。",
+        threshold: "专业",
+        model: "长尾复利",
+        featured: true
+      },
+      {
+        name: "Brave Rewards (BAT)",
+        dim: "资源闲置与轻工具类",
+        region: "国际",
+        url: "https://brave.com/brave-rewards",
+        domain: "brave.com",
+        metric: "BAT 代币打赏",
+        task: "隐私浏览器创作者认证：接收用户观看隐私广告获得的 BAT 代币打赏与自动贡献。",
+        income: "创作者被动打赏收益；需拥有独立网站/YouTube/GitHub 等认证渠道。",
+        ai: "—",
+        risk: "收益受加密代币行情及地区广告投放量影响较大，宜作补充收入。",
+        threshold: "流量",
+        model: "被动收益",
+        featured: false
+      }
+    ];
+
+    let state = {
+      region: "all",
+      dim: "all"
+    };
+
+    function setRegion(r) {
+      state.region = r;
+      document.querySelectorAll('#regionTabs .chip-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.region === r);
+      });
+      document.getElementById('navTotalCount').textContent = `(${PLATFORMS.length})`;
+    document.getElementById('allCount').textContent = `(${PLATFORMS.length})`;
+    document.getElementById('intlCount').textContent = `(${PLATFORMS.filter(p => p.region === '国际').length})`;
+    document.getElementById('cnCount').textContent = `(${PLATFORMS.filter(p => p.region === '中国').length})`;
+    document.getElementById('auditedCount').textContent = `(${Object.keys(SOCIAL_AUDITS).length})`;
+    render();
+    }
+
+    function setDim(d) {
+      state.dim = d;
+      document.querySelectorAll('#dimensionChips .dim-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.dim === d);
+      });
+      document.getElementById('navTotalCount').textContent = `(${PLATFORMS.length})`;
+    document.getElementById('allCount').textContent = `(${PLATFORMS.length})`;
+    document.getElementById('intlCount').textContent = `(${PLATFORMS.filter(p => p.region === '国际').length})`;
+    document.getElementById('cnCount').textContent = `(${PLATFORMS.filter(p => p.region === '中国').length})`;
+    document.getElementById('auditedCount').textContent = `(${Object.keys(SOCIAL_AUDITS).length})`;
+    render();
+    }
+
+    function quickMode(mode, el) {
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      if (mode === 'all') setRegion('all');
+      if (mode === 'featured') setRegion('featured');
+      if (mode === 'intl') setRegion('国际');
+      if (mode === 'cn') setRegion('中国');
+      document.querySelector('.filter-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetAll() {
+      state.region = 'all';
+      state.dim = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('thresholdFilter').value = 'all';
+      document.getElementById('modelFilter').value = 'all';
+      setRegion('all');
+      setDim('all');
+    }
+
+    function focusSearch() {
+      const inp = document.getElementById('searchInput');
+      inp.focus();
+      inp.select();
+    }
+
+    function getMonogram(name) {
+      const clean = name.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '');
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function render() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const th = document.getElementById('thresholdFilter').value;
+      const md = document.getElementById('modelFilter').value;
+
+      const filtered = PLATFORMS.filter(item => {
+        if (state.region === 'featured' && !item.featured) return false;
+        if (state.region === 'audited' && !SOCIAL_AUDITS[item.name]) return false;
+        if ((state.region === '中国' || state.region === '国际') && item.region !== state.region) return false;
+        if (state.dim !== 'all' && item.dim !== state.dim) return false;
+        if (th !== 'all' && item.threshold !== th) return false;
+        if (md !== 'all' && item.model !== md) return false;
+        if (q) {
+          const hay = `${item.name} ${item.dim} ${item.region} ${item.domain} ${item.task} ${item.income} ${item.ai} ${item.risk}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('resultCount').textContent = filtered.length;
+      const hasFilter = state.region !== 'all' || state.dim !== 'all' || th !== 'all' || md !== 'all' || q !== '';
+      document.getElementById('resetBtn').classList.toggle('visible', hasFilter);
+
+      const grid = document.getElementById('cardsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">未找到匹配该条件的平台项目，请尝试更换关键词或清除筛选条件。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const idx = PLATFORMS.indexOf(item);
+        const shortDim = item.dim.replace('类', '');
+        const audit = SOCIAL_AUDITS[item.name];
+        const hasRiskAlert = item.risk.includes('高风控') || item.risk.includes('严禁') || item.risk.includes('骗');
+        return `
+          <article class="platform-card" onclick="openModal(${idx})">
+            <div class="card-header">
+              <span class="card-kicker">${shortDim}</span>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+                ${item.status === 'shutdown' ? '<span class="region-badge shutdown">已下架</span>' : ''}
+                ${audit ? `<span class="region-badge audited">✓ 实测 ${Number(audit.avg_credibility).toFixed(2)}</span>` : ''}
+                <span class="region-badge ${item.region === '国际' ? 'intl' : ''}">${item.region === '国际' ? '海外' : '国内'}</span>
+              </div>
+            </div>
+            <div class="card-preview">
+              <div class="preview-top">
+                <div class="monogram">${getMonogram(item.name)}</div>
+                <span class="preview-domain">${item.domain}</span>
+                <span class="preview-metric">${item.metric}</span>
+              </div>
+              <p class="preview-desc">${item.task}</p>
+              <div class="preview-tags">
+                <span class="micro-tag">${item.threshold}</span>
+                <span class="micro-tag">${item.model}</span>
+                ${item.ai !== '—' ? '<span class="micro-tag ai">AI提效</span>' : ''}
+                ${hasRiskAlert ? '<span class="micro-tag risk">注意风控</span>' : ''}
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-title-wrap">
+                <div class="card-title">${item.name}</div>
+                <div class="card-subtitle">${item.income.split('；')[0]}</div>
+              </div>
+              <span class="card-arrow">→</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(idx) {
+      const item = PLATFORMS[idx];
+      if (!item) return;
+      document.getElementById('mKicker').textContent = `${item.region} · ${item.dim} · ${item.model}`;
+      document.getElementById('mTitle').textContent = item.name;
+      document.getElementById('mTask').textContent = item.task;
+      document.getElementById('mIncome').textContent = item.income;
+      document.getElementById('mAi').textContent = item.ai === '—' ? '该渠道以人工/资源挂机为主，暂无明显 AI 提效点。' : item.ai;
+      document.getElementById('mRisk').textContent = item.risk;
+      document.getElementById('mUrlText').textContent = item.url;
+      document.getElementById('mVisitBtn').href = item.url;
+
+      const audit = SOCIAL_AUDITS[item.name];
+      const auditBox = document.getElementById('mAuditContainer');
+      if (audit) {
+        const guideHtml = (audit.guides || []).map(g => `
+          <div class="audit-quote">
+            <div class="audit-quote-meta">
+              <span><strong>实操路径</strong> · ${g.platform} · ${g.author} (${g.date})</span>
+              ${g.url ? `<a href="${g.url}" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>` : ''}
+            </div>
+            <div>${g.text}</div>
+          </div>
+        `).join('');
+
+        const pitfallHtml = (audit.pitfalls || []).map(p => `
+          <div class="audit-quote pitfall">
+            <div class="audit-quote-meta">
+              <span><strong>避坑反馈</strong> · ${p.platform} · ${p.author} (${p.likes}赞 · 可信度 ${p.credibility})</span>
+              ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>` : ''}
+            </div>
+            <div>${p.text}</div>
+          </div>
+        `).join('');
+
+        auditBox.innerHTML = `
+          <div class="audit-section">
+            <div class="audit-header">
+              <div class="detail-label" style="margin:0;">全网真实用户测评汇总（已过滤水军与广告）</div>
+              <span class="audit-verdict">${audit.verdict}</span>
+            </div>
+            <div class="audit-stats">
+              <div class="audit-stat-box">
+                <div class="audit-stat-val">${audit.avg_credibility}</div>
+                <div class="audit-stat-lbl">评论可信度</div>
+              </div>
+              <div class="audit-stat-box">
+                <div class="audit-stat-val">${audit.spam_blocked} 条</div>
+                <div class="audit-stat-lbl">已过滤水军广告</div>
+              </div>
+              <div class="audit-stat-box">
+                <div class="audit-stat-val">${(audit.platforms_covered || []).length} 平台</div>
+                <div class="audit-stat-lbl">${(audit.platforms_covered || []).join(' / ')}</div>
+              </div>
+            </div>
+            ${guideHtml}
+            ${pitfallHtml}
+          </div>
+        `;
+      } else {
+        auditBox.innerHTML = '';
+      }
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'detailModal') closeModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        focusSearch();
+      } else if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    document.getElementById('navTotalCount').textContent = `(${PLATFORMS.length})`;
+    document.getElementById('allCount').textContent = `(${PLATFORMS.length})`;
+    document.getElementById('intlCount').textContent = `(${PLATFORMS.filter(p => p.region === '国际').length})`;
+    document.getElementById('cnCount').textContent = `(${PLATFORMS.filter(p => p.region === '中国').length})`;
+    document.getElementById('auditedCount').textContent = `(${Object.keys(SOCIAL_AUDITS).length})`;
+    render();
+  </script>
+</body>
+</html>
